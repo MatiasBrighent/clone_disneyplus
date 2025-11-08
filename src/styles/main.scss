@@ -1,5 +1,54 @@
-$bgColor: red;
+@use 'variaveis';
+@use 'hero';
 
-body {
-    background-color: $bgColor;
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    background-color: variaveis.$bgcolor;
+}
+
+@mixin text($fontSize: 16px){
+    font-size: $fontSize;
+    line-height: $fontSize + 10px;
+    color: variaveis.$corTextoPrincipal;
+}
+
+@mixin title($fontsize:40px ){
+    @include text($fontsize);
+    color: variaveis.$corTextoSecundario;
+}
+
+.text{
+    @include text;
+}
+
+.text--small{
+    @include text(12px);
+}
+
+.text--big{
+    @include text(18px);
+}
+
+.title{
+    @include title;
+}
+
+.title--small{
+    @include title(28px);
+}
+
+.title--big{
+    @include title(44px);
+}
+
+.link-text{
+    @include text;
+    text-decoration: underline;
+    color: variaveis.$corTextoSecundario;
 }
